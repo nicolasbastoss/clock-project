@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: black;
+      font-family: "Segoe UI", Roboto, sans-serif;
+      color: white;
+    }
+
+    /* Logo container */
+    .logo {
+      position: relative;
+      width: 120px;
+      height: 120px;
+    }
+    .square {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: white;
+      border-radius: 8px;
+      top: 40px;
+      left: 40px;
+    }
+    /* arms */
+    .square.top    { top: 0; left: 40px; }
+    .square.bottom { top: 80px; left: 40px; }
+    .square.left   { top: 40px; left: 0; }
+    .square.right  { top: 40px; left: 80px; }
+
+    /* Clock hidden at start */
+    #clock {
+      font-size: 3em;
+      font-weight: 500;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Logo (boxy star) -->
+  <div class="logo" id="logo">
+    <div class="square center"></div>
+    <div class="square top"></div>
+    <div class="square bottom"></div>
+    <div class="square left"></div>
+    <div class="square right"></div>
+  </div>
+
+  <!-- Clock -->
+  <div id="clock">--:--:--</div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      let h = String(now.getHours()).padStart(2,"0");
+      let m = String(now.getMinutes()).padStart(2,"0");
+      let s = String(now.getSeconds()).padStart(2,"0");
+      document.getElementById("clock").textContent = h+":"+m+":"+s;
+    }
+
+    // Show logo first, then clock
+    setTimeout(() => {
+      document.getElementById("logo").style.display = "none";
+      document.getElementById("clock").style.display = "block";
+      updateClock();
+      setInterval(updateClock, 1000);
+    }, 3000); // logo shows for 2 seconds
+  </script>
+</body>
+</html>
